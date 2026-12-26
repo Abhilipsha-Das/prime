@@ -212,16 +212,15 @@
 # lst = [i*i for i in range(0,11)]
 # print(lst)
 # ........................................................
-# lst1 = [i*i for i in range(0,11) if i%2!=0]                  #list of odd numbers ka square
+# lst1 = [i*i for i in range(0,11) if i%2!=0]               #if condition                  #list of odd numbers ka square
 # print(lst1)
 
 # ........................................................
 # nums= [-9,0,-8,-6,8,9,4,-1]                 
-# lst2 = [0 if val <0 else val     for val in nums]           #usiing i else in output
+# lst2 = [0 if val <0 else val     for val in nums]          #if else condition                  #usiing if else in output
 
 # print(lst2)
-# # ........................................................
-
+# # .......................................................     
 
 #withtout list comprrehension 
 
@@ -238,27 +237,26 @@
 
 # words = ["apple","mango","orange"]
 
-# words = [ word.upper() for word in words]  
+# words = [ word.upper() for word in words]  #creates new list
 
 # print(words)
 
 
 # ======================================================================
-# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^json^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-# ======================================================================
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^json^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^load-->json to python.......dump-->python to json
 
-# # json format string to python object
+# # json format string to python object             #json string to python object or python dictionary
 
 # import json
 
-# json_string = '{"name":"ria","is_student":true,"salary":null}'
-# py_obj = json.loads(json_string)
+# json_string = '{"name":"ria","is_student":true,"salary":null}'            #json string in j son format ....in quotes and curly brace..........nulll........true
+# py_obj = json.loads(json_string)  #python object or python dictionary
 # print(py_obj)
 
 
 # # ......................................................................
 
-# # python object to json format string 
+# # python object or python dictionary to json format string 
 
 # import json
 # py_obj = {"name":"ria","is_student":True,"salary":None}
@@ -271,8 +269,8 @@
 
 # import json
 # with open("data.json","r") as f :
-#     py_obj = json.load(f)                   #py_obj is a dictionary in this case
-#     print(py_obj,type(py_obj))
+#     py_obj = json.load(f)                   #json waali file ko python object or python dictionary mai convert krke py_obj mai store krdiya
+#     print(py_obj,type(py_obj))  #python object is a dictionary
 
 
 # ......................................................................
@@ -281,12 +279,12 @@
 # import json
 
 # gyan = {
-#     "fruit":"mango",                                #ye python format h
+#     "fruit":"mango",                                #ye python objectformat or dictionary h
 #     "season":"summer",
 #     "veggies":"brocolli"
 # }
 
-# with open("/Users/abhilipshadas/Documents/code/filei/data.json","w") as f:
+# with open("data.json","w") as f:
 #     json.dump(gyan,f)               #python format ko iss file object mai overwrite karo
 
 
@@ -303,7 +301,7 @@
 #     "veggies":"brocolli"
 # }
 
-# with open("/Users/abhilipshadas/Documents/code/filei/data.json","w") as f:
+# with open("data.json","w") as f:
 #     json.dump(gyan,f,indent = 4,)  
 
 
@@ -323,24 +321,24 @@
 
 
 # ====================assignment=======================
-# # 1................................
-# with open("/Users/abhilipshadas/Documents/code/names.txt","w") as f :
+# 1................................
+# with open("names.txt","w") as f :
 #     for i in range(6):
-#         name = input("enter name")
-#         f.write(name+"\n")
+#         name = input("enter name :")
+#         f.write(name + "\n")        #next lin k liye ------   + "\n"
         
-# with open("/Users/abhilipshadas/Documents/code/names.txt","r") as f :   
+# with open("names.txt","r") as f :   
 #     print(f.read())   
 
 
 
 
 # 2..............................
-# with open("/Users/abhilipshadas/Documents/code/filei/log.txt","a") as f :
+# with open("log.txt","a") as f :
 #     f.write("\nprogram ended successfully")
 
 
-# with open("/Users/abhilipshadas/Documents/code/filei/log.txt","r") as f :   
+# with open("log.txt","r") as f :   
 #     print(f.read())     
 
 
@@ -358,13 +356,13 @@
 #     "bbsr":65587676,
 #     "sambalpur":98675768
 # }
-# with open("/Users/abhilipshadas/Documents/code/filei/cities.json","w") as f:
+# with open("cities.json","w") as f:
 #     json.dump(data,f,indent = 4)
 
-# with open("/Users/abhilipshadas/Documents/code/filei/cities.json","r") as f:
+# with open("cities.json","r") as f:
 #     py_obj = json.load(f)
-#     for key,value in py_obj.items():
-#         print(f"{key} - {value}")
+ 
+#     print(py_obj)
 
 
 
@@ -373,12 +371,16 @@
 # py_obj.update({city:population})
 
 
-# with open("/Users/abhilipshadas/Documents/code/filei/cities.json","w") as f:
+# with open("cities.json","w") as f:
 #     json.dump(py_obj,f,indent = 4)
 
 
 
-# 5....................
-
+# # 5....................
+# try:
+#     with open("data.txt", "r") as f:
+#         print(f.read())
+# except FileNotFoundError:
+#     print("File not found!")
 
 
