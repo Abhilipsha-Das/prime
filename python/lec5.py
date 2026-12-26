@@ -1,13 +1,15 @@
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt")             #default hai read mode
-
+# f = open("sample5.txt")     #file object        #default hai read mode
+# '''
+# agr same folder mai ho tow file ki bas naam likh do different mai hui tow uski poori directory liko
+# '''
 # data = f.read()
-# print(type(data))
+# print(type(data) )#string    (len(data) )   ((data) )
 # f.close()
 
 # ==========================================
 
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt", "r")
+# f = open("sample5.txt", "r")
 # data = f.readline()
 # print(data)
 
@@ -22,26 +24,27 @@
 # ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^write mode6^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 # ======================================================================================
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt", "w")
+# f = open("sample5.txt", "w")    #agr file exist krti h tow usko truncate(mitadegi fir likhegi) krdegi aur agr exist nhi krti tow new file create krdegi fir likhegi
 
 # data = f.write("i'm a disco dancer")            #returns no.of characters and truncates the og file
-# print(data)
+# print(data)     #returns no.of characters written in file   #18
 
-# f.write("45")
+# bita = f.write("45")   #ussi wrritten file mai 45 write krdega
+# print(bita) #returns no.of characters written in file through bita
 
 # f.close()
 
-# ..................................................................
+# ..........................................................
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt", "w")            #w aate hi clean ho jati h og file
+# f = open("sample5.txt", "w")            #w aate hi clean ho jati h og file
            
-# print(f)
+# print(f)  #prints nothing.................to print use read first
 
 # f.close()
 
 # ..................................................................
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt", "w")            #w aate hi clean ho jati h og file
+# f = open("sample5.txt", "w")            #w aate hi clean ho jati h og file
 
 # data = f.write("beeba")
 # print(f)          #prints nothing
@@ -49,7 +52,7 @@
 # f.close()
 # ..................................................................
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt", "w")            #w aate hi clean ho jati h og file
+# f = open("sample5.txt", "w")            #w aate hi clean ho jati h og file
 
 # data = f.write("beeba")
 # f.write("56")           #this works as append no new line
@@ -57,7 +60,7 @@
 
 # ..................................................................
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt", "w")            #w aate hi clean ho jati h og file
+# f = open("sample5.txt", "w")            #w aate hi clean ho jati h og file
 
 # data = f.write("beeba")
 # f.write("\n56")           #this adds a new line
@@ -69,7 +72,7 @@
 # ======================================================================================
 
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/o.txt", "a")            
+# f = open("sample5.txt", "a")          # existing file h tow jaha uski cursor end pe thi whi se write krega ....agr file exist nhi krti tow new file create krdegi fir likhegi      
 # data = f.write("beeba")        
 
 # f.close()
@@ -80,7 +83,7 @@
 
 
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/b.txt", "x")            #new file iss location pe iss name se create kr k usme write krdegi        
+# f = open("sample5xmode.txt", "x")            #new file iss location pe iss name se create kr k usme write krdegi        
 # data = f.write("beeba")        
 
 # f.close()
@@ -92,16 +95,21 @@
 # r+............................................
 
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/b.txt", "r+")
+# f = open("sample5.txt", "r+")
 
-# print(f.read())         #cursor shuru mai h ,puri print hogi
+# print(f.read())         #cursor read chalte end mai aagya 
 # f.write("67")           #jidhr cursor end hui wha file mai 67 write hogi
 # print(f.read())         # sab krne baad cursor jaha ruki whan se print hogi(bachi kuchi data)
 
-# # a+............................................
+# ----------------------
+# f = open("sample5.txt", "r+")
+# f.write("67")   # Ab cursor start mein hai, toh shuru ke 2 letters overwrite honge!
+# f.close()
+
+# # a+............................................f.seek(0)          # Cursor ko wapas start mein le aao
 
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/b.txt", "a+")
+# f = open("sample5.txt", "a+")
 #                             #read mtlb cursor k baad se read sadev
 # print(f.read())         #cursor end mai h ,tow blank print hogi
 # f.write("67")           #jidhr cursor end hui wha file mai 67 write hogi
@@ -113,7 +121,7 @@
 # w+............................................
 
 
-# f = open("/Users/abhilipshadas/Documents/code/filei/b.txt", "w+")
+# f = open("sample5.txt", "w+")
                            
 # print(f.read())         #sab clean ho jaayegi ,tow blank print hogi
 # f.write("67")           #jidhr cursor end hui (mtlb starting)wha file mai 67 write hogi
@@ -123,18 +131,18 @@
 
 #  ==================witth open=======================
 
-# with open("/Users/abhilipshadas/Documents/code/filei/b.txt","r") as f:
+# with open("sample5.txt","r") as f:
 #     print(f.read())
     
 
     # .....................................
-# with open("/Users/abhilipshadas/Documents/code/filei/b.txt","r") as f:
-#      print(len(f.read()))
+# with open("sample5.txt","r") as f:
+#      print(len(f.read()))           #read ne file mai jo likha h usko return kiya fir len ne uski length  count kiya
 
 #  ==================delete files=======================
 
 # import os
-# os.remove("/Users/abhilipshadas/Documents/code/filei/b.txt")
+# os.remove("sample5.txt")
 
 #  ==================word search=======================
 # ''' onlyread and no write so use read mode
@@ -143,7 +151,7 @@
 # wrd = "pie"
 # line = 0
 # data = True             #data ki default value true li h
-# with open("/Users/abhilipshadas/Documents/code/filei/b.txt","r") as f:
+# with open("sample5.txt","r") as f:
 
 #     while data:          #jab tak data ki koi value aati hogi
 #         data = f.readline()
@@ -262,7 +270,7 @@
 # # #read from json files
 
 # import json
-# with open("/Users/abhilipshadas/Documents/code/filei/data.json","r") as f :
+# with open("data.json","r") as f :
 #     py_obj = json.load(f)                   #py_obj is a dictionary in this case
 #     print(py_obj,type(py_obj))
 
@@ -372,21 +380,6 @@
 
 # 5....................
 
-try:
-    with open("data.txt","r") as f:
-     print(f.read())
-
-except FileNotFoundError:
-    print("file does not exist")   
-
-else:
-    print("file read succesfully")
-
-finally:
-    print("code ran succesfully")    
-
-
-     
 
 
 
