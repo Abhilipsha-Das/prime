@@ -162,7 +162,7 @@
 #         # else:
 #         #     print(data)         #(optional)
 
-# f.close()
+
 
 
 #  ==================exception handling======================
@@ -382,5 +382,3 @@
 
 
 
-
- 
